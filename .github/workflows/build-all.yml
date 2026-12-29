@@ -27,6 +27,11 @@ jobs:
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-cross-build-matrix.yml@e9b9cc0cde6465b785f4b7c71d2180f5b265f42f
     with:
       go-version: "1.26.10"
+      # PR builds linux only (x both arches). Full GOOS matrix (linux/darwin/
+      # windows) runs on push to main. These are cross-compiles on ubuntu (1x
+      # billing) but 6 jobs/PR-iteration adds up -- same pattern already used
+      # by ffreis-latex-compiler.
+      goos: ${{ github.event_name == 'pull_request' && 'linux' || 'linux,darwin,windows' }}
       working-directory: "."
       targets: |-
         ./cmd/ffreis-presentation-compiler
